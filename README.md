@@ -28,4 +28,5 @@ Small restaurants take orders in chat or on the phone, and then someone retypes 
 - It runs locally only, so there is no hosted chat URL to try.
 - No payment step: the order is confirmed and handed to the kitchen, payment stays offline.
 - The kitchen screen and the owner profit view are a separate web app built on the same orders sheet. It has no public URL yet, so there is nothing to click.
-- **To add:** the workflow JSON, a screenshot of the kitchen screen and of the owner view, and the demo video.
+- **Included:** `workflows/restaurant-ordering-chatbot.json`, an n8n export you import into your own n8n. It is not a runnable app: the credentials were removed before publishing, so you attach your own Google Sheets and OpenRouter credentials after importing.
+- **To add:** a screenshot of the kitchen screen, one of the owner profit view, and the demo video.
