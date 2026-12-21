@@ -2,6 +2,8 @@
 
 An n8n chat agent that takes a food order in conversation, checks the menu and the prices, confirms the total with the customer, and writes the order where the kitchen can see it. The same sheet gives the owner a running view of the day.
 
+Demo video (25 seconds): [restaurant-order-bot-demo.mp4](restaurant-order-bot-demo.mp4)
+
 ## The problem
 
 Small restaurants take orders in chat or on the phone, and then someone retypes each one into a spreadsheet. Orders get lost, prices get typed wrong, and the kitchen finds out late.
@@ -29,4 +31,4 @@ Small restaurants take orders in chat or on the phone, and then someone retypes 
 - No payment step: the order is confirmed and handed to the kitchen, payment stays offline.
 - The kitchen screen and the owner profit view are a separate web app built on the same orders sheet. It has no public URL yet, so there is nothing to click.
 - **Included:** `workflows/restaurant-ordering-chatbot.json`, an n8n export you import into your own n8n. It is not a runnable app: the credentials were removed before publishing, so you attach your own Google Sheets and OpenRouter credentials after importing.
-- **To add:** a screenshot of the kitchen screen, one of the owner profit view, and the demo video.
+- **To add:** a screenshot of the kitchen screen and one of the owner profit view.
