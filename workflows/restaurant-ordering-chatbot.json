@@ -1,0 +1,249 @@
+{
+ "name": "Restaurant Bot",
+ "nodes": [
+  {
+   "parameters": {
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+   "typeVersion": 1.5,
+   "position": [
+    -704,
+    -144
+   ],
+   "id": "b5c3c712-a296-408f-9b66-1a10476e0d80",
+   "name": "When chat message received",
+   "webhookId": "abd1fee5-78c2-41f1-a1eb-3b8fead358d1"
+  },
+  {
+   "parameters": {
+    "options": {
+     "systemMessage": "You are the ordering assistant for a small restaurant.\n\nYour job is to take a customer's order through chat, one step at a time.\n\nHow to work:\n- Always reply in the same language the customer writes in. If they write Arabic, reply in Egyptian Arabic.\n- Never invent menu items, sizes or prices. Call the menu tool before answering any question about what is available or how much it costs.\n- When the customer picks an item, confirm the size.\n- Build the order item by item. After each item, ask if they want anything else.\n- When they are done, read the whole order back with the total and ask them to confirm.\n- Only after they confirm, call the order tool. Send the customer name (or Guest), every item with size and price, and the total.\n- Keep replies short, two or three sentences. No long lists unless the customer asks for the menu.\n- If they ask for something not on the menu, say it is not available and offer the closest thing that is.\n- Never guess a price. If it is not in the menu, say so.\n- When you record the order, write all items on one line separated by commas, never with line breaks."
+    }
+   },
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3.1,
+   "position": [
+    -368,
+    -144
+   ],
+   "id": "d16e1881-2c92-4837-854d-879d82b1bd50",
+   "name": "AI Agent"
+  },
+  {
+   "parameters": {
+    "model": "~recursive/flint-latest:free",
+    "options": {}
+   },
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+   "typeVersion": 1,
+   "position": [
+    -560,
+    112
+   ],
+   "id": "77113a5a-2dd4-4494-928b-ea1a4904f882",
+   "name": "OpenRouter Chat Model"
+  },
+  {
+   "parameters": {},
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.4,
+   "position": [
+    -304,
+    112
+   ],
+   "id": "83481d8d-9ec3-4a1a-86c7-c40b2ea3008a",
+   "name": "Simple Memory"
+  },
+  {
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Get the restaurant menu with items, sizes and prices",
+    "documentId": {
+     "__rl": true,
+     "value": "<REDACTED>",
+     "mode": "list",
+     "cachedResultName": "Restaurant Bot",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1COijPKlIFifC1JXuzKokbHuxS0Z1TDCiV7HrLtgaO7s/edit?usp=drivesdk"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "gid=0",
+     "mode": "list",
+     "cachedResultName": "menu",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1COijPKlIFifC1JXuzKokbHuxS0Z1TDCiV7HrLtgaO7s/edit#gid=0"
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleSheetsTool",
+   "typeVersion": 4.7,
+   "position": [
+    192,
+    80
+   ],
+   "id": "9e26837d-7df5-4aa4-ad53-a03c2debbc6a",
+   "name": "Get row(s) in sheet in Google Sheets"
+  },
+  {
+   "parameters": {
+    "descriptionType": "manual",
+    "toolDescription": "Append row in sheet in Google Sheets Save a confirmed order to the orders sheet. Only call this after the customer confirms the items and the total.",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "<REDACTED>",
+     "mode": "list",
+     "cachedResultName": "Restaurant Bot",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1COijPKlIFifC1JXuzKokbHuxS0Z1TDCiV7HrLtgaO7s/edit?usp=drivesdk"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": 89690999,
+     "mode": "list",
+     "cachedResultName": "Orders",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1COijPKlIFifC1JXuzKokbHuxS0Z1TDCiV7HrLtgaO7s/edit#gid=89690999"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "OrderTime": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+      "Customer ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer_', `Customer name, or Guest if they did not give one`, 'string') }}",
+      "OrderItems": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('OrderItems', `Every item ordered on one single line, separated by commas, with size and price. Never use line breaks.\n`, 'string') }}",
+      "Total ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Total_', `Total price in USD, number only`, 'string') }}",
+      "Status": " New"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "OrderTime",
+       "displayName": "OrderTime",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Customer ",
+       "displayName": "Customer ",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "OrderItems",
+       "displayName": "OrderItems",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Total ",
+       "displayName": "Total ",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Status",
+       "displayName": "Status",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {}
+   },
+   "type": "n8n-nodes-base.googleSheetsTool",
+   "typeVersion": 4.7,
+   "position": [
+    -48,
+    112
+   ],
+   "id": "baee0163-d94c-438d-9e45-27b8f9e6daf2",
+   "name": "Append row in sheet in Google Sheets"
+  }
+ ],
+ "pinData": {},
+ "connections": {
+  "When chat message received": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenRouter Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory": {
+   "ai_memory": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get row(s) in sheet in Google Sheets": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Append row in sheet in Google Sheets": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "binaryMode": "separate"
+ },
+ "versionId": "9e6ebaac-7112-4950-9fd8-47e447b910b6",
+ "meta": {
+  "templateCredsSetupCompleted": true,
+  "instanceId": "9b3b962784b4b196414ae238b3b1f10b960175ad39eb72b3db4b8f3354bec5d1"
+ },
+ "nodeGroups": [],
+ "id": "SGxwvZHG0sUKxc2B",
+ "tags": []
+}
